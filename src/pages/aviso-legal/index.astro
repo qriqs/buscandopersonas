@@ -9,16 +9,16 @@ import { contact } from '../../business';
       <a class="text-link" href="/#contacto">Volver a contacto</a>
       <h1>Aviso legal.</h1>
       <h2>Identificación y contacto</h2>
-      <!-- TODO-CONFIRM: razón social, RUC y datos registrales. -->
+      {/* TODO-CONFIRM: razón social, RUC y datos registrales. */}
       <p>{contact.name} es una agencia de investigación privada con base en Lima, Perú.</p>
       <address>
         <p>{contact.address}</p>
-        <p><a href={'mailto:' + contact.email}>{contact.email}</a><br />
-        Teléfono fijo · <a href={contact.phoneHref}>{contact.phone}</a></p>
+        <a class="text-link" href={'mailto:' + contact.email}>{contact.email}</a>
+        <a class="text-link" href={contact.phoneHref}>Teléfono fijo · {contact.phone}</a>
       </address>
       <h2>Alcance de la consulta</h2>
       <p>La información de este sitio es orientativa. El alcance, los honorarios y las condiciones se conversan con el equipo después de evaluar la solicitud. Cada búsqueda depende de los datos disponibles y de las circunstancias del caso.</p>
-      <p>Consulte cómo preparar su mensaje en el <a href="/privacidad/">aviso de privacidad</a>.</p>
+      <a class="text-link" href="/privacidad/">Consulte el aviso de privacidad</a>
     </article>
   </main>
 </SiteLayout>

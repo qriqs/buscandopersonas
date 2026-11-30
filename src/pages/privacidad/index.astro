@@ -11,14 +11,16 @@ import { contact } from '../../business';
       <p>La primera consulta puede empezar con su nombre, una forma de responderle y una breve descripción del motivo. Para proteger a su familia y a la persona buscada, espere a conversar con el equipo antes de compartir documentos, direcciones, fotos privadas o datos de menores.</p>
       <h2>Cómo funciona el formulario</h2>
       <p>Al seleccionar «Revisar mi consulta», el sitio prepara un borrador en su navegador. Si elige WhatsApp, el texto se incluye en el enlace de apertura. Si elige correo, el texto se pasa a su aplicación de correo. Revise el mensaje y confirme el envío dentro del canal que elija.</p>
-      <p>En ese momento se aplican también las condiciones del proveedor que utilice. Puede consultar la <a href="https://www.whatsapp.com/legal/privacy-policy">política de privacidad de WhatsApp</a>.</p>
+      <p>En ese momento se aplican también las condiciones del proveedor que utilice.</p>
+      <a class="text-link" href="https://www.whatsapp.com/legal/privacy-policy">Política de privacidad de WhatsApp</a>
       <h2>Para qué usamos su consulta</h2>
       <p>El equipo recibe los datos que decida enviar para responderle y orientarle. Antes de compartir más información, puede preguntar quién tendrá acceso, con quién se compartiría y cuánto tiempo se conservaría.</p>
-      <!-- TODO-CONFIRM: razón social, responsable, RUC, base legal, retención, encargados y procedimiento para ejercer derechos. -->
+      {/* TODO-CONFIRM: razón social, responsable, RUC, base legal, retención, encargados y procedimiento para ejercer derechos. */}
       <h2>Sus datos y los de la persona buscada</h2>
       <p>Buscamos facilitar el contacto con el consentimiento de la persona buscada. Si prefiere mantener la distancia, respetamos esa decisión y resguardamos sus datos.</p>
       <h2>Consultas sobre sus datos</h2>
-      <p>Puede consultar sobre acceso, rectificación, cancelación u oposición al tratamiento de sus datos, o sobre cómo retirar su consentimiento, escribiéndonos a <a href={'mailto:' + contact.email}>{contact.email}</a>.</p>
+      <p>Puede consultar sobre acceso, rectificación, cancelación u oposición al tratamiento de sus datos, o sobre cómo retirar su consentimiento, escribiéndonos a nuestra dirección de correo.</p>
+      <a class="text-link" href={'mailto:' + contact.email}>{contact.email}</a>
     </article>
   </main>
 </SiteLayout>

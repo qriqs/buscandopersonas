@@ -48,6 +48,7 @@ if (intake && form && review) {
       'Medio de contacto: ' + reachValue,
     ];
     if (story.value.trim()) lines.push('', story.value.trim());
+    lines.push('', 'He leído el aviso de privacidad y autorizo el uso de estos datos para responder a mi consulta.');
 
     const message = lines.join('\n');
     draft.textContent = message;

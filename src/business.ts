@@ -80,7 +80,7 @@ export const stories = [
   {
     date: '2012', place: 'Perú', bond: 'Hija y padre',
     title: 'Una respuesta en medio de la ausencia',
-    text: 'Una hija pidió ayuda para saber qué había sido de su padre biológico. La búsqueda confirmó que había fallecido. El equipo le comunicó el hallazgo y le expresó sus condolencias.',
+    text: 'Una hija pidió ayuda para saber qué había sido de su padre biológico. La búsqueda confirmó que había fallecido. El equipo expresó sus condolencias.',
     mark: 'Respuesta a la familia',
   },
 ];
