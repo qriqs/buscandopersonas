@@ -24,7 +24,7 @@ function syncMotion() {
   if (atlas && trace && halo) {
     const stopObserving = inView(atlas, () => {
       const entrance = animate(atlas, { y: [7, 0], opacity: [0.94, 1] }, { duration: 0.85, ease: [0.22, 1, 0.36, 1] });
-      const sweep = animate(trace, { pathLength: [0, 1], opacity: [0.15, 1, 0] }, {
+      const sweep = animate(trace, { pathLength: [0, 1], opacity: [0, 1, 0] }, {
         delay: 0.25,
         duration: 1.9,
         ease: [0.22, 1, 0.36, 1],

@@ -158,12 +158,10 @@ const jsonLd = JSON.stringify({
           <h2 id="investigation-title">Otras investigaciones.</h2>
           <p>Atendemos consultas de personas, familias y empresas. Evaluamos qué información puede obtenerse por vías legales.</p>
         </div>
-        <div class="investigation-layout">
-          <dl class="investigation-index">
-            {otherServices.map(({ title, detail }) => (
-              <div><dt>{title}</dt><dd>{detail}</dd></div>
-            ))}
-          </dl>
+        <div class="investigation-index">
+          {otherServices.map(({ title, detail }) => (
+            <div><h3>{title}</h3><p>{detail}</p></div>
+          ))}
           <a class="text-link other-cta" href="#consulta" data-intent="Otra investigación">Consultar por una investigación <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
       </div>
