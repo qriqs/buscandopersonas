@@ -1,13 +1,11 @@
 ---
-import globe from '../assets/globo.png';
-
 const { href = '/' } = Astro.props;
 ---
 
-<a class="brand" href={href}>
-  <img src={globe.src} width="45" height="43" alt="" />
-  <span class="brand__wordmark">
-    <strong>Buscando<span>Personas</span><small>.org</small></strong>
+<a class="brand" href={href} aria-label="BuscandoPersonas.org Sin Fronteras, inicio">
+  <img src="/media/globo-dorado.svg" width="44" height="44" alt="" />
+  <span class="brand-wordmark">
+    <strong>BuscandoPersonas<small>.org</small></strong>
     <span>Sin Fronteras</span>
   </span>
 </a>

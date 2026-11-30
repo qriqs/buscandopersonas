@@ -1,44 +1,28 @@
 ---
-import {
-  ArrowDown, ArrowDownRight, ArrowRight, ArrowUpRight, Camera, FileText,
-  HeartHandshake, LockKeyhole, Mail, MapPin, MessageCircle, Phone, Plus, Search,
-  ShieldCheck, UsersRound,
-} from '@lucide/astro';
-import { Image, Picture } from 'astro:assets';
+import { ArrowDown, ArrowRight, ArrowUpRight, CircleHelp, LockKeyhole, Plus } from '@lucide/astro';
+import type { ImageMetadata } from 'astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
-import archive from '../assets/archivo-familiar.webp';
-import photos from '../assets/fotografias.webp';
-import directors from '../assets/directores.webp';
-import { contact, otherServices, questions, whatsapp } from '../business';
+import AtlasGlobe from '../components/AtlasGlobe.astro';
+import ContactForm from '../components/ContactForm.astro';
+import ImageSlot from '../components/ImageSlot.astro';
+import { contact, maps, otherServices, questions, searches, steps, stories, whatsapp } from '../business';
 
-const title = 'Búsqueda de personas en Perú | BuscandoPersonas.org';
-const description = 'Agencia de investigación privada en Lima, especializada en búsqueda de personas y reencuentros familiares. Cuéntanos tu caso por WhatsApp o por formulario.';
-const steps = [
-  {
-    title: 'Cuéntanos a quién buscas',
-    detail: 'Comparte lo que recuerdas. Una fecha, un lugar o una fotografía pueden ser suficientes para empezar a conversar.',
-  },
-  {
-    title: 'Revisamos qué se puede investigar',
-    detail: 'Evaluamos la información disponible y conversamos contigo sobre el alcance, los costos y los próximos pasos.',
-  },
-  {
-    title: 'Exploramos un posible reencuentro',
-    detail: 'Si encontramos a la persona, el siguiente paso depende de las circunstancias y de su voluntad de retomar el contacto.',
-  },
-];
+const title = 'Búsqueda de personas en Perú y reencuentros familiares | BuscandoPersonas.org';
+const description = 'Agencia de investigación privada en Lima, Perú, especializada en buscar familiares y personas desaparecidas. Solicite una consulta inicial confidencial.';
+const slots = import.meta.glob<ImageMetadata>('/src/assets/slots/*.{jpg,webp}', { eager: true, import: 'default' });
+const storyPhoto = slots['/src/assets/slots/relatos.webp'];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
-  '@type': 'LocalBusiness',
+  '@type': 'ProfessionalService',
   name: contact.name,
-  url: Astro.site?.href,
+  url: contact.site,
   description,
   image: new URL('/buscando-personas.jpg', Astro.site).href,
-  telephone: '+51 999 934 443',
+  telephone: '+51999934443',
   email: contact.email,
   address: {
     '@type': 'PostalAddress',
-    streetAddress: contact.address,
+    streetAddress: 'Av. República del Ecuador (antes Zorritos) Nro. 1025, Block 8, Dpto 502',
     addressLocality: 'Lima',
     postalCode: '15079',
     addressCountry: 'PE',
@@ -50,200 +34,208 @@ const jsonLd = JSON.stringify({
 <SiteLayout title={title} description={description} image="/buscando-personas.jpg">
   <script is:inline type="application/ld+json" set:html={jsonLd}></script>
   <main id="contenido" tabindex="-1">
-    <span id="hero" class="anchor-alias"></span>
-    <section class="hero wrap" data-hero aria-labelledby="hero-title">
-      <div class="hero-visual">
-        <div class="hero-plate" data-hero-plate>
-          <Picture
-            src={archive}
-            formats={['avif']}
-            fallbackFormat="webp"
-            widths={[480, 800, 1200, 1600]}
-            sizes="(max-width: 700px) 100vw, (max-width: 1000px) 66vw, 900px"
-            alt="Manos revisando fotografías antiguas de un álbum familiar"
-            loading="eager"
-            fetchpriority="high"
-          />
+    <section class="hero dark" id="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <h1 id="hero-title"><span>Volver a</span>{' '}<span class="foil">encontrarnos.</span></h1>
+          <p>Buscamos a sus seres queridos y ayudamos a reunir familias en el Perú y más allá de sus fronteras.</p>
+          <div class="hero-actions">
+            <a href={whatsapp} class="button button--gold"><span class="wa-symbol" aria-hidden="true"></span> Escribir por WhatsApp</a>
+            <a class="text-link" href="#contacto">Cuéntenos su historia <ArrowDown size={17} aria-hidden="true" /></a>
+          </div>
         </div>
-        <span class="hero-caption"><Camera size={14} aria-hidden="true" /> Imagen ilustrativa</span>
-      </div>
-      <div class="hero-content">
-        <h1 id="hero-title">Volver a <em>encontrarnos.</em></h1>
-        <p>Buscamos personas y ayudamos a reunir familias, en el Perú y más allá de sus fronteras.</p>
-        <div class="hero-actions">
-          <a href={whatsapp()} class="button button--lime" aria-label="Cuéntanos tu caso por WhatsApp">
-            <MessageCircle size={19} aria-hidden="true" /> Cuéntanos tu caso <ArrowUpRight size={17} aria-hidden="true" />
-          </a>
-          <a class="hero-link" href="#como-trabajamos">
-            Cómo trabajamos <ArrowDown size={16} aria-hidden="true" />
-          </a>
+        <AtlasGlobe />
+        <div class="hero-assurance">
+          <p><LockKeyhole size={17} aria-hidden="true" /> Consulta inicial confidencial</p>
+          <a href="#equipo">Agencia privada en Lima · Equipo con exintegrantes de la PIP <ArrowRight size={16} aria-hidden="true" /></a>
         </div>
       </div>
     </section>
 
-    <div class="wrap">
-      <ul class="trust-strip" aria-label="Sobre la agencia">
-        <li><MapPin size={20} aria-hidden="true" /> Con base en Lima, Perú</li>
-        <li><ShieldCheck size={20} aria-hidden="true" /> Exintegrantes de la PIP</li>
-        <li><LockKeyhole size={20} aria-hidden="true" /> Consultas confidenciales</li>
-      </ul>
-    </div>
-
-    <span id="services" class="anchor-alias"></span>
-    <section id="servicios" class="section services wrap" aria-labelledby="services-title">
-      <div class="section-intro">
-        <h2 id="services-title">¿A quién <em>buscas?</em></h2>
-        <p>Cada búsqueda empieza con una historia. Si te separan años, kilómetros o preguntas pendientes, podemos ayudarte a dar el primer paso.</p>
-      </div>
-      <div class="services-layout">
-        <article class="search-card">
-          <div class="search-card-visual" aria-hidden="true">
-            <span class="search-orbit"></span>
-            <span class="search-orbit"></span>
-            <span class="search-orbit"></span>
-            <div class="search-icon"><Search size={28} stroke-width={1.6} /></div>
-          </div>
-          <div class="search-card-copy">
-            <h3>Búsqueda de personas</h3>
-            <p>Madres y padres biológicos, hijos, hermanos, familiares y amistades con quienes perdiste el contacto.</p>
-            <a href={whatsapp()} class="text-link">Consultar por una búsqueda <ArrowUpRight size={17} aria-hidden="true" /></a>
-          </div>
-        </article>
-        <div class="service-list">
-          <h3>Otros servicios de investigación</h3>
-          {otherServices.map(({ title, description }) => (
-            <details class="accordion">
-              <summary>{title}<span class="accordion-icon"><Plus size={18} aria-hidden="true" /></span></summary>
-              <div class="accordion-body">
-                <p>{description}</p>
-                <a
-                  href={whatsapp(`Hola, quisiera orientación sobre el servicio de ${title.toLowerCase()}.`)}
-                  class="text-link"
-                >
-                  Consultar por este servicio <ArrowUpRight size={15} aria-hidden="true" />
-                </a>
-              </div>
-            </details>
+    <span class="anchor-alias" id="services"></span>
+    <section class="section search-section" id="servicios" aria-labelledby="search-title">
+      <div class="wrap">
+        <div class="section-heading search-heading">
+          <h2 id="search-title">¿A quién busca?</h2>
+          <p>Un nombre, una fecha o un lugar que recuerda pueden ser el punto de partida. Elija el vínculo para iniciar su consulta.</p>
+        </div>
+        <ul class="search-index">
+          {searches.map(({ title, detail }) => (
+            <li>
+              <a href="#consulta" data-intent={title}>
+                <span><strong>{title}</strong><span>{detail}</span></span>
+                <ArrowUpRight size={22} aria-hidden="true" />
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
+        <aside class="urgent">
+          <CircleHelp size={22} aria-hidden="true" />
+          <div><strong>¿Una desaparición reciente?</strong> En el Perú, puede denunciarla de inmediato ante la Policía.</div>
+          <a class="text-link" href={contact.missingPersonReport}>Cómo denunciar <ArrowUpRight size={17} aria-hidden="true" /></a>
+        </aside>
       </div>
-      <aside class="urgent-note" aria-label="Orientación para una desaparición reciente">
-        <ShieldCheck size={20} aria-hidden="true" />
-        <p><strong>¿Una desaparición reciente?</strong> En el Perú puedes denunciarla de inmediato ante la Policía.</p>
-        <a class="text-link" href={contact.missingPersonReport}>Cómo denunciar <ArrowUpRight size={16} aria-hidden="true" /></a>
-      </aside>
     </section>
 
-    <section id="como-trabajamos" class="process-section section" aria-labelledby="process-title">
-      <div class="wrap process-layout">
-        <figure class="process-figure">
-          <div class="process-image">
-            <Image
-              src={photos}
-              widths={[400, 720, 880]}
-              sizes="(max-width: 760px) 90vw, 440px"
-              alt="Una mano sostiene una fotografía antigua sobre una caja de recuerdos"
-              loading="lazy"
-            />
+    <section class="section stories dark" id="historias" aria-labelledby="stories-title">
+      <div class="wrap story-layout">
+        <div class="story-intro">
+          <h2 id="stories-title">Historias<br /> de búsqueda.</h2>
+          <p>Una llamada, un primer contacto o una respuesta que la familia llevaba años esperando.</p>
+          {/* TODO-CONFIRM: publicar citas, fotos y el aviso de autorización tras verificar permisos. */}
+          <p class="source-note">Resúmenes anonimizados de nuestro archivo público. Se han omitido nombres y detalles personales.</p>
+          <div class="story-image">
+            <ImageSlot src={storyPhoto} name="relatos.webp" alt="Fotografía autorizada del archivo de reencuentros de BuscandoPersonas.org" ratio="2 / 1">
+              <svg viewBox="0 0 360 180" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="story-metal"><stop stop-color="#8b643c"/><stop offset=".5" stop-color="#fbe3ad"/><stop offset="1" stop-color="#a87c45"/></linearGradient></defs>
+                <path d="M22 133C96 56 188 162 325 42M22 133C106 120 173 83 325 42M22 133C115 13 242 170 325 42" fill="none" stroke="url(#story-metal)" stroke-width="1.2"/>
+                <path d="M22 151h304m-304 0v-9m76 9v-5m76 5v-5m76 5v-5m76 5v-9" fill="none" stroke="#d2be86" stroke-opacity=".55"/>
+                <circle cx="22" cy="133" r="5" fill="#f5d89a"/><circle cx="325" cy="42" r="5" fill="#f5d89a"/>
+              </svg>
+            </ImageSlot>
           </div>
-          <figcaption><span></span> Una fotografía también puede ser una pista.</figcaption>
-        </figure>
-        <div class="process-copy">
-          <h2 id="process-title">Todo empieza<br /> con <em>una pista.</em></h2>
-          <ol class="process-steps">
-            {steps.map(({ title, detail }, index) => (
-              <li>
-                <span class="step-index" aria-hidden="true">0{index + 1}</span>
-                <div><h3>{title}</h3><p>{detail}</p></div>
-              </li>
-            ))}
+        </div>
+        <div class="story-timeline" data-story-timeline>
+          <span class="story-track" aria-hidden="true"><span data-story-thread></span></span>
+          <ol class="story-records">
+          {stories.map(({ date, place, bond, title, text, mark }) => (
+            <li class="story-record">
+              <div class="story-meta"><time datetime={date}>{date}</time><span>{place}</span><span>{bond}</span></div>
+              <h3>{title}</h3>
+              <p>{text}</p>
+              <span class="story-result">{mark}</span>
+            </li>
+          ))}
           </ol>
-          <a href="#contacto" class="text-link">Elegir cómo contactar <ArrowDownRight size={18} aria-hidden="true" /></a>
-          <div class="process-route" aria-hidden="true"><span data-route></span></div>
         </div>
       </div>
     </section>
 
-    <span id="about" class="anchor-alias"></span>
-    <span id="team" class="anchor-alias"></span>
-    <section id="nosotros" class="section team wrap" aria-labelledby="team-title">
-      <div class="team-layout">
-        <div class="team-copy">
-          <h2 id="team-title">Las personas<br /> <em>detrás de la búsqueda.</em></h2>
-          <p>Somos una agencia de investigación privada en Lima, especializada en la búsqueda de personas y los reencuentros familiares.</p>
-          <p>Nuestro equipo reúne a exintegrantes de la Policía de Investigaciones del Perú (PIP) y profesionales del derecho, la docencia y el trabajo social.</p>
-          <a class="text-link" href={contact.facebook}>Conoce nuestra página en Facebook <ArrowUpRight size={17} aria-hidden="true" /></a>
+    <section class="section process" id="como-trabajamos" aria-labelledby="process-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="process-title">Cómo trabajamos.</h2>
+          <p>De la primera conversación a la decisión de retomar el contacto. Usted sabrá qué esperar en cada paso.</p>
         </div>
-        <figure class="team-figure">
-          <div class="team-image">
-            <Image
-              src={directors}
-              widths={[400, 720, 820]}
-              sizes="(max-width: 760px) 90vw, 490px"
-              alt="Adolfo y Martín, directores de BuscandoPersonas.org"
-              loading="lazy"
-            />
+        <ol class="process-route">
+          {steps.map(({ title, detail }, index) => (
+            <li>
+              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+              <h3>{title}</h3>
+              <p>{detail}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <span class="anchor-alias" id="about"></span>
+    <section class="section verification" id="equipo" aria-labelledby="verification-title">
+      <div class="wrap verification-layout">
+        <div>
+          <h2 id="verification-title">Un equipo al que puede conocer.</h2>
+          <p>Somos una agencia de investigación privada con base en Lima. El equipo reúne a exintegrantes de la Policía de Investigaciones del Perú (PIP) y a profesionales del derecho, la docencia y el trabajo social.</p>
+          {/* TODO-CONFIRM: idiomas, credenciales actuales y permiso para citar reseñas. */}
+        </div>
+        <div class="verification-data">
+          <div>
+            <p class="verification-date"><time datetime="2014-02">Febrero de 2014</time></p>
+            <strong>Creación de nuestra página oficial de Facebook</strong>
+            <a href={contact.facebook} class="text-link">Ver página y opiniones <ArrowUpRight size={17} aria-hidden="true" /></a>
           </div>
-          <figcaption><UsersRound size={17} aria-hidden="true" /> <span><strong>Adolfo y Martín</strong> · Dirección de BuscandoPersonas.org</span></figcaption>
-        </figure>
+          <div>
+            <strong>Dirección en Lima</strong>
+            <p>{contact.address}</p>
+            <a href={maps} class="text-link">Ver en el mapa <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="preguntas" class="faq-section section" aria-labelledby="faq-title">
-      <div class="wrap faq-layout">
-        <div class="faq-intro">
-          <h2 id="faq-title">Antes de <em>empezar.</em></h2>
-          <p>Respuestas a preguntas frecuentes sobre una búsqueda.</p>
+    <section class="section other-services" id="investigaciones" aria-labelledby="investigation-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <h2 id="investigation-title">Otras investigaciones.</h2>
+          <p>Atendemos consultas de personas, familias y empresas. Evaluamos qué información puede obtenerse por vías legales.</p>
         </div>
-        <div class="faq-list">
+        <div class="investigation-layout">
+          <dl class="investigation-index">
+            {otherServices.map(({ title, detail }) => (
+              <div><dt>{title}</dt><dd>{detail}</dd></div>
+            ))}
+          </dl>
+          <a class="text-link other-cta" href="#consulta" data-intent="Otra investigación">Consultar por una investigación <ArrowRight size={18} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section ethics dark" id="confidencialidad" aria-labelledby="ethics-title">
+      <div class="wrap ethics-layout">
+        <div class="ethics-art" aria-hidden="true">
+          <svg viewBox="0 0 420 335" focusable="false">
+            <defs><linearGradient id="ethics-metal" x2="1" y2="1"><stop stop-color="#886131"/><stop offset=".47" stop-color="#ffe7ad"/><stop offset="1" stop-color="#b0844a"/></linearGradient></defs>
+            <path d="M30 161H390M210 23V312M53 264H367" stroke="#e3c989" stroke-opacity=".23" stroke-dasharray="3 8"/>
+            <path d="M32 246C128 234 100 72 169 76C219 79 182 133 160 161C138 189 143 249 210 265C285 245 284 179 249 148C227 127 214 80 251 76C319 70 292 234 388 246" fill="none" stroke="url(#ethics-metal)" stroke-width="3"/>
+            <path d="M32 246C121 249 153 227 194 191M388 246C299 249 267 227 226 191" fill="none" stroke="#f2d497" stroke-opacity=".48" stroke-dasharray="2 7"/>
+            <circle cx="32" cy="246" r="6" fill="#f0d497"/><circle cx="388" cy="246" r="6" fill="#f0d497"/>
+            <circle cx="210" cy="168" r="10" fill="none" stroke="#e9cd94"/><path d="M210 152v32m-16-16h32" stroke="#e9cd94" stroke-width="1"/>
+          </svg>
+        </div>
+        <div>
+          <h2 id="ethics-title">Cada persona decide.</h2>
+          {/* TODO-CONFIRM: validar el compromiso publicado con el protocolo operativo. */}
+          <p>Antes de facilitar un contacto, pedimos permiso a la persona buscada. Si decide mantener la distancia, respetamos su decisión. Evitamos el acoso y resguardamos los datos que podrían exponerla.</p>
+          <p>Si encontramos una noticia difícil o quedan preguntas abiertas, se lo comunicamos con cuidado y claridad.</p>
+          <a href="/privacidad/" class="text-link">Privacidad y confidencialidad <ArrowRight size={17} aria-hidden="true" /></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="preguntas" aria-labelledby="faq-title">
+      <div class="wrap faq-layout">
+        <h2 id="faq-title">Preguntas<br /> frecuentes.</h2>
+        <div>
           {questions.map(({ question, answer }) => (
-            <details class="accordion">
-              <summary>{question}<span class="accordion-icon"><Plus size={18} aria-hidden="true" /></span></summary>
-              <div class="accordion-body"><p>{answer}</p></div>
+            <details class="faq-item">
+              <summary>{question}<Plus size={21} aria-hidden="true" /></summary>
+              <p>{answer}</p>
             </details>
           ))}
-          <details class="accordion">
-            <summary>¿Qué información conviene compartir al inicio?<span class="accordion-icon"><Plus size={18} aria-hidden="true" /></span></summary>
-            <div class="accordion-body">
-              <p>Describe brevemente tu caso. Antes de enviar documentos, fotos privadas o datos de menores, pregúntanos qué información necesitamos y por qué canal compartirla.</p>
-              <a href="/privacidad/" class="text-link">Privacidad y contacto <ArrowRight size={17} aria-hidden="true" /></a>
-            </div>
-          </details>
         </div>
       </div>
     </section>
 
-    <span id="contact" class="anchor-alias"></span>
-    <section id="contacto" class="contact-section section wrap" aria-labelledby="contact-title">
-      <div class="contact-panel">
-        <div class="contact-main">
-          <HeartHandshake size={32} stroke-width={1.4} aria-hidden="true" />
-          <h2 id="contact-title">Hablemos de <em>tu búsqueda.</em></h2>
-          <p>Cuéntanos a quién buscas para que podamos orientar tu consulta. Puedes empezar con lo que recuerdas.</p>
-          <div class="contact-actions">
-            <a class="button button--lime" href={whatsapp()}>
-              <MessageCircle size={19} aria-hidden="true" /> Escribir por WhatsApp <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-            <a class="button button--light-outline" href={contact.form} aria-describedby="form-note">
-              <FileText size={17} aria-hidden="true" /> Abrir formulario <ArrowUpRight size={17} aria-hidden="true" />
-            </a>
-          </div>
-          <p class="form-note" id="form-note">El formulario se abre en Jotform. <a href="/privacidad/">Información sobre privacidad.</a></p>
+    <span class="anchor-alias" id="team"></span>
+    <section class="section directors" id="nosotros" aria-labelledby="directors-title">
+      <div class="wrap directors-layout">
+        <figure>
+          {/* TODO-CONFIRM: actualizar retrato, nombres completos y reseñas profesionales. */}
+          <ImageSlot src={slots['/src/assets/slots/directores.jpg']} name="directores.jpg" alt="Adolfo y Martín, directores de BuscandoPersonas.org, saludándose de mano" ratio="6 / 5" position="50% 8%" />
+        </figure>
+        <div class="directors-copy">
+          <h2 id="directors-title">Adolfo y Martín.</h2>
+          <p class="directors-caption">Dirección de BuscandoPersonas.org</p>
+          <p>Unimos familias donde la adversidad impuso distancia.</p>
+          <a class="text-link" href={contact.facebook}>Conozca nuestra página oficial <ArrowUpRight size={17} aria-hidden="true" /></a>
         </div>
-        <address class="contact-address">
-          <div>
-            <Phone size={20} aria-hidden="true" />
-            <div><strong>Teléfono</strong><a href={contact.mobileHref}>{contact.mobile}</a><a href={contact.phoneHref}>{contact.phone}</a></div>
-          </div>
-          <div>
-            <Mail size={20} aria-hidden="true" />
-            <div><strong>Correo</strong><a href={'mailto:' + contact.email}>{contact.email}</a></div>
-          </div>
-          <div>
-            <MapPin size={20} aria-hidden="true" />
-            <div><strong>Dirección</strong><span>{contact.address}<br />{contact.locality}</span></div>
-          </div>
-        </address>
+      </div>
+    </section>
+
+    <span class="anchor-alias" id="contact"></span>
+    <section class="section contact-section" id="contacto" aria-labelledby="contact-title">
+      <div class="wrap contact-layout">
+        <div class="contact-info">
+          <h2 id="contact-title">Hablemos de<br /> su búsqueda.</h2>
+          <p>Cuéntenos lo que recuerda. En la consulta inicial podremos orientarle sobre el siguiente paso.</p>
+          <a class="button button--solid contact-whatsapp" href={whatsapp}><span class="wa-symbol" aria-hidden="true"></span> WhatsApp · {contact.mobile}</a>
+          <address>
+            <a class="text-link" href={contact.phoneHref}>Teléfono fijo · {contact.phone}</a>
+            <a class="text-link" href={'mailto:' + contact.email}>{contact.email}</a>
+            <p>{contact.address}</p>
+            <a class="text-link" href={maps}>Ver en el mapa <ArrowUpRight size={17} aria-hidden="true" /></a>
+          </address>
+        </div>
+        <ContactForm />
       </div>
     </section>
   </main>

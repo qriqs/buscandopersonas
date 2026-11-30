@@ -1,34 +1,29 @@
 ---
-import { ArrowUpRight, Menu, X } from '@lucide/astro';
+import { Menu, X } from '@lucide/astro';
 import Brand from './Brand.astro';
-import { navigation } from '../business';
+import { navigation, whatsapp } from '../business';
 
 const isHome = Astro.url.pathname === '/';
-const contactHref = isHome ? '#contacto' : '/#contacto';
-const links = navigation.map((item) => ({
-  ...item,
-  href: isHome ? item.href.slice(1) : item.href,
-}));
+const links = navigation.map(({ href, label }) => ({ href: isHome ? href.slice(1) : href, label }));
 ---
 
-<header class="site-header">
+<header class="site-header dark">
   <div class="wrap header-inner">
     <Brand />
     <nav class="desktop-nav" aria-label="Navegación principal">
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
-    <a class="button button--outline header-contact" href={contactHref}>
-      Contáctanos <ArrowUpRight size={16} aria-hidden="true" />
+    <a class="button header-contact" href={whatsapp}>
+      <span class="wa-symbol" aria-hidden="true"></span> WhatsApp
     </a>
     <details class="mobile-menu" data-menu>
-      <summary>
-        <Menu size={21} class="menu-icon" aria-hidden="true" />
-        <X size={21} class="close-icon" aria-hidden="true" />
-        <span>Menú</span>
+      <summary aria-label="Menú">
+        <Menu size={22} class="menu-icon" aria-hidden="true" />
+        <X size={22} class="close-icon" aria-hidden="true" />
       </summary>
       <nav aria-label="Navegación móvil">
         {links.map(({ href, label }) => <a href={href}>{label}</a>)}
-        <a href={contactHref}>Contáctanos</a>
+        <a href={isHome ? '#contacto' : '/#contacto'}>Contacto</a>
       </nav>
     </details>
   </div>

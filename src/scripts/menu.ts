@@ -23,6 +23,6 @@ document.addEventListener('pointerdown', (event) => {
   }
 });
 
-matchMedia('(min-width: 841px)').addEventListener('change', (event) => {
+matchMedia('(min-width: 931px)').addEventListener('change', (event) => {
   if (event.matches && menu) menu.open = false;
 });

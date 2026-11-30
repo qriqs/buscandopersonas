@@ -1,0 +1,38 @@
+---
+const route = 'M 548,117 C 457,67 272,85 204,187 C 171,237 178,311 244,324';
+---
+
+<figure class="atlas-figure" data-atlas>
+  <div class="atlas-map">
+    <img class="atlas-globe" src="/media/globo-dorado.svg" width="480" height="480" alt="Globo dorado con meridianos y continentes, centrado en América" fetchpriority="high" />
+    <svg class="atlas-route" viewBox="0 0 650 545" aria-hidden="true">
+      <defs>
+        <linearGradient id="route-gold" x1="0" y1="1" x2="1" y2="0">
+          <stop stop-color="#f6d697"/><stop offset=".62" stop-color="#ba8848"/><stop offset="1" stop-color="#ffedbb"/>
+        </linearGradient>
+        <pattern id="atlas-ticks" width="12" height="12" patternUnits="userSpaceOnUse">
+          <path d="M0 0v5" stroke="#e2bb72" stroke-opacity=".55" />
+        </pattern>
+      </defs>
+      <g fill="none" stroke="#edcc8c" stroke-width="1">
+        <path d="M 76,96v-17h17 M 556,79h17v17 M 76,462v17h17 M 556,479h17v-17" opacity=".58"/>
+        <path d="M 38,279H612 M 325,36v490" opacity=".24" stroke-dasharray="2 7"/>
+        <circle cx="325" cy="280" r="214" opacity=".47" stroke-dasharray="1 4"/>
+        <circle cx="325" cy="280" r="228" opacity=".29"/>
+        <circle cx="325" cy="280" r="246" opacity=".32" stroke-dasharray="1 8"/>
+        <path d="M 244,324 H 112 L 83,378 H 28" opacity=".7" />
+        <path d="M 590,488h32m-16,-16v32 M 57,53h20m-10,-10v20" opacity=".63"/>
+      </g>
+      <rect x="95" y="510" width="465" height="7" fill="url(#atlas-ticks)" opacity=".72"/>
+      <path d={route} stroke="url(#route-gold)" stroke-width="1.4" fill="none" stroke-dasharray="3 6"/>
+      <path d={route} data-gold-trace pathLength="1" stroke="#ffebaf" stroke-width="2.1" fill="none" opacity="0"/>
+      <circle cx="548" cy="117" r="4.5" fill="#143e2c" stroke="#edcb87" stroke-width="1.5" />
+      <circle cx="244" cy="324" r="13" fill="#edcb87" opacity=".16" data-lima-halo />
+      <circle cx="244" cy="324" r="5" fill="#fff0b9" stroke="#4c522e" stroke-width="1.5"/>
+    </svg>
+  </div>
+  <figcaption class="atlas-caption">
+    <span>Lima, Perú</span>
+    <span>12°03′ S · 77°02′ O</span>
+  </figcaption>
+</figure>

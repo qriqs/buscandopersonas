@@ -1,0 +1,56 @@
+---
+import { searches, contact, whatsappBase } from '../business';
+---
+
+<div class="contact-intake" id="consulta" tabindex="-1" data-intake data-whatsapp={whatsappBase} data-email={contact.email}>
+  <form data-form hidden>
+    <p class="form-guide">Todos los campos son obligatorios salvo los indicados como opcionales.</p>
+    <div class="form-fields">
+      <div class="field field-wide">
+        <label for="relacion">¿A quién busca?</label>
+        <select id="relacion" name="relacion" required>
+          <option value="">Elija una opción</option>
+          {searches.map(({ title }) => <option>{title}</option>)}
+          <option>Otra investigación</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="nombre">Su nombre</label>
+        <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required />
+      </div>
+      <div class="field">
+        <label for="medio">Correo o teléfono</label>
+        <input id="medio" name="medio" type="text" inputmode="text" maxlength="100" aria-describedby="contact-hint" required />
+        <small id="contact-hint">Si usa teléfono, incluya el código de país.</small>
+      </div>
+      <div class="field field-wide">
+        <label for="historia">Su historia <span>(opcional)</span></label>
+        <textarea id="historia" name="historia" rows="3" maxlength="600" aria-describedby="story-hint"></textarea>
+        <small id="story-hint">Comparta solo lo esencial. Reserve documentos, direcciones y datos de menores.</small>
+      </div>
+    </div>
+    <p class="consent-info"><a href="/privacidad/">Lea el aviso de privacidad</a></p>
+    <label class="consent" for="consentimiento">
+      <input id="consentimiento" name="consentimiento" type="checkbox" required />
+      <span>He leído el aviso de privacidad y autorizo el uso de estos datos para responder a mi consulta.</span>
+    </label>
+    <button type="submit" class="button button--solid">Revisar mi consulta</button>
+  </form>
+  <section class="form-review" data-review hidden aria-labelledby="review-title">
+    <h3 id="review-title" tabindex="-1">Su borrador está listo.</h3>
+    <p>Revise el texto y elija dónde abrirlo. Su consulta se envía cuando usted la confirme en WhatsApp o en su correo. El equipo podrá responderle por el medio que indicó.</p>
+    <pre data-draft aria-label="Borrador de la consulta"></pre>
+    <div class="review-actions">
+      <a class="button button--solid" data-send-whatsapp>Abrir en WhatsApp</a>
+      <a class="button button--outline" data-send-email>Abrir en correo</a>
+      <button type="button" class="text-link" data-edit>Editar consulta</button>
+    </div>
+  </section>
+  <noscript>
+    <p>Para iniciar una consulta, use WhatsApp o correo electrónico. Los encontrará junto al formulario.</p>
+  </noscript>
+</div>
+
+<script>
+  import '../scripts/contact-form';
+</script>

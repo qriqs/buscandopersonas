@@ -1,29 +1,30 @@
 ---
-import { ArrowUp, ArrowUpRight } from '@lucide/astro';
+import { ArrowUp } from '@lucide/astro';
 import Brand from './Brand.astro';
-import { contact, navigation } from '../business';
+import { contact, maps, whatsapp } from '../business';
 ---
 
-<footer class="site-footer">
+<footer class="site-footer dark">
   <div class="wrap">
     <div class="footer-main">
-      <div class="footer-brand">
+      <div>
         <Brand />
-        <p>Agencia de investigación privada en Lima, Perú.</p>
+        <a class="footer-domain" href={contact.site}>{contact.site}</a>
       </div>
-      <nav class="footer-links" aria-label="Secciones del sitio">
-        {navigation.map(({ href, label }) => <a href={href}>{label}</a>)}
+      <address class="footer-links">
+        <a href={maps}>{contact.address}</a>
+        <a href={whatsapp}>WhatsApp · {contact.mobile}</a>
+        <a href={contact.phoneHref}>Teléfono fijo · {contact.phone}</a>
+        <a href={'mailto:' + contact.email}>{contact.email}</a>
+      </address>
+      <nav class="footer-links" aria-label="Redes sociales e información legal">
+        <a href={contact.facebook}>Facebook</a>
+        <a href={contact.tiktok}>TikTok</a>
+        <a href="/privacidad/">Privacidad</a>
+        <a href="/aviso-legal/">Aviso legal</a>
       </nav>
-      <nav class="footer-links" aria-label="Redes y contacto">
-        <a href={'mailto:' + contact.email}>Correo electrónico</a>
-        <a href={contact.facebook}>Facebook <ArrowUpRight size={14} aria-hidden="true" /></a>
-        <a href={contact.tiktok}>TikTok <ArrowUpRight size={14} aria-hidden="true" /></a>
-      </nav>
-      <a class="back-top" href="#inicio" aria-label="Volver arriba"><ArrowUp size={20} aria-hidden="true" /></a>
+      <a class="back-top" href="#inicio" aria-label="Volver arriba"><ArrowUp size={21} aria-hidden="true" /></a>
     </div>
-    <div class="footer-bottom">
-      <span>© {new Date().getFullYear()} {contact.name}</span>
-      <a href="/privacidad/">Privacidad y contacto</a>
-    </div>
+    <div class="footer-bottom">© {new Date().getFullYear()} {contact.name}</div>
   </div>
 </footer>

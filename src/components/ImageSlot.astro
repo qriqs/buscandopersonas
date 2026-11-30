@@ -1,0 +1,25 @@
+---
+import { Picture } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+  src?: ImageMetadata;
+  name: string;
+  alt: string;
+  ratio: string;
+  position?: string;
+  sizes?: string;
+}
+const { src, name, alt, ratio, position = '50% 50%', sizes = '(max-width: 760px) 90vw, 520px' } = Astro.props;
+---
+
+<div class="image-slot" style={`--image-ratio:${ratio};--image-position:${position}`}>
+  {src ? (
+    <Picture src={src} formats={['avif']} fallbackFormat="webp" widths={[420, 760, 1040]} sizes={sizes} alt={alt} loading="lazy" />
+  ) : (
+    <div class="image-slot-empty" aria-hidden="true">
+      <slot />
+      {import.meta.env.DEV && <span>Imagen pendiente · {name}</span>}
+    </div>
+  )}
+</div>
