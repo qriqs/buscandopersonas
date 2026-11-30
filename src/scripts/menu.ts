@@ -55,7 +55,7 @@ if (floating) {
     }
     syncFloating();
   }, { rootMargin: '-64px 0px 0px 0px' });
-  document.querySelectorAll('[data-primary-whatsapp], #contacto, .site-footer').forEach((item) => observer.observe(item));
+  document.querySelectorAll('[data-primary-whatsapp], #historias, #investigaciones, #preguntas, #contacto, .site-footer').forEach((item) => observer.observe(item));
   mobile.addEventListener('change', syncFloating);
   menu?.addEventListener('toggle', syncFloating);
 }

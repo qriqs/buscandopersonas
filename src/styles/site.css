@@ -601,3 +601,7 @@ h1,h2,h3 { letter-spacing: -.037em; }
 .contact-methods .text-link { color: var(--dark-text); text-decoration-color: #e9d294ae; }
 .contact-methods address { display:flex; align-items: flex-start; flex-direction: column; overflow-wrap:anywhere; }
 .contact-methods address p { max-width: 34ch; margin-top: .45rem; }
+
+@media (max-width: 760px) {
+  body:has(main :focus-visible) .floating-contact:not(:focus-visible) { visibility: hidden; }
+}
