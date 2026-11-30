@@ -58,21 +58,24 @@ const jsonLd = JSON.stringify({
 
     <StoryArchive />
 
-    <section class="section process" id="como-trabajamos" aria-labelledby="process-title">
+    <section class="section process" id="como-trabajamos" aria-labelledby="process-title" data-process>
       <div class="wrap">
-        <div class="section-heading">
-          <h2 id="process-title">Cómo trabajamos.</h2>
+        <div class="process-head">
+          <h2 id="process-title">Cómo trabajamos</h2>
           <p>De la primera conversación a la decisión de retomar el contacto. Usted sabrá qué esperar en cada paso.</p>
         </div>
-        <ol class="process-route">
-          {steps.map(({ title, detail }, index) => (
-            <li>
-              <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-              <h3>{title}</h3>
-              <p>{detail}</p>
-            </li>
-          ))}
-        </ol>
+        <div class="process-journey">
+          <span class="process-thread" aria-hidden="true"><span data-process-thread></span></span>
+          <ol class="process-steps" role="list">
+            {steps.map(({ title, detail }, index) => (
+              <li>
+                <span class="process-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <h3>{title}</h3>
+                <p>{detail}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
     </section>
 
