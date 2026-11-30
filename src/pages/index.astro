@@ -242,5 +242,11 @@ const jsonLd = JSON.stringify({
 </SiteLayout>
 
 <script>
-  import '../scripts/motion';
+  const startMotion = () => {
+    const loadMotion = () => void import('../scripts/motion');
+    if ('requestIdleCallback' in window) window.requestIdleCallback(loadMotion, { timeout: 750 });
+    else setTimeout(loadMotion, 0);
+  };
+  if (document.readyState === 'complete') startMotion();
+  else window.addEventListener('load', startMotion, { once: true });
 </script>
