@@ -231,3 +231,24 @@ h1,h2,h3 { letter-spacing: -.037em; }
   .ethics-layout { grid-template-columns: minmax(0, 1fr); }
   .ethics-art { max-width: 320px; width: 80%; margin-inline: auto; }
 }
+
+.faq { background: var(--paper); }
+.faq-layout { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); gap: clamp(2rem, 7vw, 7rem); }
+.faq-head { position: sticky; top: calc(var(--header-height) + 2rem); }
+.faq-head h2 { max-width: 8ch; font-size: clamp(2.4rem, 5.1vw, 5.2rem); font-weight: 630; text-wrap: pretty; }
+.faq-head .text-link { margin-top: .8rem; }
+.faq-item summary { padding: .85rem .7rem; min-height: 62px; }
+.faq-item p { padding: 0 .7rem 1.15rem; }
+.faq-item[open] { background: #18463208; }
+.faq-item summary svg, .faq-item[open] summary svg { color: var(--emerald); transform: none; }
+.faq-item summary svg path + path { transform-origin: center; transition: transform .22s var(--ease); }
+.faq-item[open] summary svg path + path { transform: rotate(90deg); }
+@supports (interpolate-size: allow-keywords) {
+  .faq-item::details-content { block-size: 0; overflow: hidden; interpolate-size: allow-keywords; transition: block-size .34s var(--ease), content-visibility .34s allow-discrete; }
+  .faq-item[open]::details-content { block-size: auto; }
+}
+@media (max-width: 760px) {
+  .faq-layout { grid-template-columns: minmax(0, 1fr); gap: 1.35rem; }
+  .faq-head { position: static; }
+  .faq-head h2 { max-width: none; }
+}
