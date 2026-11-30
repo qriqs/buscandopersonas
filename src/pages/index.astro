@@ -1,5 +1,5 @@
 ---
-import { ArrowDown, ArrowRight, ArrowUpRight, LockKeyhole } from '@lucide/astro';
+import { ArrowDown, ArrowRight, ArrowUpRight, ChevronDown, LockKeyhole } from '@lucide/astro';
 import SiteLayout from '../layouts/SiteLayout.astro';
 import AtlasGlobe from '../components/AtlasGlobe.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
@@ -41,7 +41,7 @@ const jsonLd = JSON.stringify({
           <p>Buscamos a sus seres queridos y ayudamos a reunir familias en el Perú y más allá de sus fronteras.</p>
           <div class="hero-actions">
             <a href={whatsapp} class="button button--gold" data-primary-whatsapp><WhatsAppIcon /> Escribir por WhatsApp</a>
-            <a class="text-link" href="#contacto">Cuéntenos su historia <ArrowDown size={17} aria-hidden="true" /></a>
+            <a class="text-link" href="#consulta">Cuéntenos su historia <ArrowDown size={17} aria-hidden="true" /></a>
           </div>
         </div>
         <AtlasGlobe />
@@ -88,7 +88,7 @@ const jsonLd = JSON.stringify({
         <div class="investigation-rows">
           {otherServices.map(({ title, detail }) => (
             <details class="investigation-row">
-              <summary><span>{title}</span><span class="investigation-preview" aria-hidden="true">{detail}</span><ArrowUpRight size={23} aria-hidden="true" /></summary>
+              <summary><span>{title}</span><span class="investigation-preview" aria-hidden="true">{detail}</span><ChevronDown size={23} aria-hidden="true" /></summary>
               <p>{detail}</p>
             </details>
           ))}
@@ -144,6 +144,9 @@ const jsonLd = JSON.stringify({
           <h2 id="contact-title">Hablemos de<br /> su búsqueda.</h2>
           <p>Cuéntenos lo que recuerda. En la consulta inicial podremos orientarle sobre el siguiente paso.</p>
           <a class="button button--gold contact-whatsapp" href={whatsapp} data-primary-whatsapp><WhatsAppIcon /> WhatsApp · {contact.mobile}</a>
+        </div>
+        <ContactForm />
+        <div class="contact-methods">
           <address>
             <a class="text-link" href={contact.phoneHref}>Teléfono fijo · {contact.phone}</a>
             <a class="text-link" href={'mailto:' + contact.email}>{contact.email}</a>
@@ -155,7 +158,6 @@ const jsonLd = JSON.stringify({
             <p>El equipo lee su mensaje.<br />Le responde por el medio que indicó.<br />Le orienta sobre los siguientes pasos.</p>
           </div>
         </div>
-        <ContactForm />
       </div>
     </section>
   </main>
