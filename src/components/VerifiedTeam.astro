@@ -12,14 +12,6 @@ const embed = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponen
 <section class="section team-revision dark" id="nosotros" aria-labelledby="directors-title">
   <span class="anchor-alias team-alias" id="equipo"></span>
   <div class="wrap team-revision-layout">
-    <figure class="team-portrait">
-      {/* TODO-CONFIRM: retrato vigente, nombres completos y credenciales. */}
-      <ImageSlot src={portraits['/src/assets/slots/directores.jpg']} name="directores.jpg" alt="Adolfo y Martín, directores de BuscandoPersonas.org, saludándose de mano" ratio="5 / 6" position="50% 6%" />
-      <figcaption>
-        <h3>Adolfo y Martín.</h3>
-        <p>Dirección de BuscandoPersonas.org</p>
-      </figcaption>
-    </figure>
     <div class="team-details">
       <h2 id="directors-title">Un equipo al que puede conocer.</h2>
       <p>Unimos familias donde la adversidad impuso distancia.</p>
@@ -50,6 +42,14 @@ const embed = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponen
         </article>
       </div>
     </div>
+    <figure class="team-portrait">
+      {/* TODO-CONFIRM: retrato vigente, nombres completos y credenciales. */}
+      <ImageSlot src={portraits['/src/assets/slots/directores.jpg']} name="directores.jpg" alt="Adolfo y Martín, directores de BuscandoPersonas.org, saludándose de mano" ratio="5 / 6" position="50% 6%" />
+      <figcaption>
+        <h3>Adolfo y Martín.</h3>
+        <p>Dirección de BuscandoPersonas.org</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 

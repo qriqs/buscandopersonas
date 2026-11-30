@@ -17,7 +17,8 @@ if (archive && stage && view && controls && position) {
 
   function baseTop() {
     const stickyTop = Number.parseFloat(getComputedStyle(stage!).top) || 0;
-    return window.scrollY + archive!.getBoundingClientRect().top - stickyTop;
+    const padding = Number.parseFloat(getComputedStyle(archive!).paddingTop) || 0;
+    return window.scrollY + archive!.getBoundingClientRect().top + padding - stickyTop;
   }
 
   function updatePosition() {
