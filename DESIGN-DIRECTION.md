@@ -78,3 +78,29 @@ adaptaron al contenido de BuscandoPersonas.org.
 | [Humans of New York](https://www.humansofnewyork.com/) | Presentar cada relato como una unidad con su propio ritmo. |
 | [Ancestry, Featured Records](https://www.ancestry.com/stories-of-us/record-gallery) | Presentar el año, lugar y vínculo como ficha compacta que acompaña la lectura. |
 | [National Geographic Society](https://www.nationalgeographic.org/society/) | Combinar propósito humano, escala geográfica y rutas de acción reconocibles. |
+
+## Revisión del dueño
+
+El atlas ahora se interpreta como una colección de recuerdos. Las dos
+bases de Oil UI son Sora, por la hoja clara sobre una escena a sangre,
+y Art Landing, por la escala y la profundidad de una sola pieza gráfica.
+[El mapa de inspiración](INSPIRATION-MAP.md) vincula cada sección a una
+decisión observada. [Las capturas](inspiration/NOTES.md) conservan la
+evidencia del recorrido visual.
+
+La portada amplía el globo original. Después, el visitante completa una
+frase. Los relatos se leen como láminas consecutivas, el proceso gira
+alrededor de un trayecto y el contacto cierra la página con una hoja de
+consulta. Se usan Bricolage Grotesque y Source Sans 3. Marfil y esmeralda
+son las superficies. El oro aparece en las secciones oscuras.
+
+Impeccable se usó para variar topología y composición en Historias y Contacto.
+Tastemaker aportó los controles de lectura y la secuencia de los pasos.
+Design Taste Frontend guio las decisiones de densidad y transiciones.
+Brand Identity, StyleSeed, Dembrandt y escala modular guiaron la reducción
+a dos familias, el ritmo y los tokens. WCAG y Site Check definieron la
+comprobación de contraste, reducción de movimiento, reflujo y teclado.
+Motion Effects y Genjutsu informaron el recorrido de luz y los cambios de
+paso. Genart y Claude Drawing informaron las capas fijas de los
+recuerdos vectoriales. Forever AI Components se consultó para el
+comportamiento del carrusel. El código y el arte del sitio son propios.
