@@ -605,3 +605,13 @@ h1,h2,h3 { letter-spacing: -.037em; }
 @media (max-width: 760px) {
   body:has(main :focus-visible) .floating-contact:not(:focus-visible) { visibility: hidden; }
 }
+
+@media (min-width: 761px) and (max-height: 550px) {
+  .hero-assurance::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 0 calc(-1 * var(--gutter));
+    background: linear-gradient(180deg, #0a2a20eb, var(--emerald-night) 85%);
+  }
+}
