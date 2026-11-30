@@ -81,16 +81,19 @@ const jsonLd = JSON.stringify({
 
     <section class="section other-services" id="investigaciones" aria-labelledby="investigation-title">
       <div class="wrap">
-        <div class="section-heading">
-          <h2 id="investigation-title">Otras investigaciones.</h2>
+        <div class="investigation-head">
+          <h2 id="investigation-title">Otras investigaciones</h2>
           <p>Atendemos consultas de personas, familias y empresas. Evaluamos qué información puede obtenerse por vías legales.</p>
         </div>
-        <div class="investigation-index">
+        <div class="investigation-rows">
           {otherServices.map(({ title, detail }) => (
-            <div><h3>{title}</h3><p>{detail}</p></div>
+            <details class="investigation-row">
+              <summary><span>{title}</span><span class="investigation-preview" aria-hidden="true">{detail}</span><ArrowUpRight size={23} aria-hidden="true" /></summary>
+              <p>{detail}</p>
+            </details>
           ))}
-          <a class="text-link other-cta" href="#consulta" data-intent="Otra investigación">Consultar por una investigación <ArrowRight size={18} aria-hidden="true" /></a>
         </div>
+        <a class="text-link other-cta" href="#consulta" data-intent="Otra investigación">Consultar por una investigación <ArrowRight size={18} aria-hidden="true" /></a>
       </div>
     </section>
 
