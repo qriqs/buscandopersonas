@@ -3,17 +3,21 @@
 ## Hecho
 
 - Worktree `/home/developer/buscandopersonas-v2`, rama `redesign/v2`.
-  Punto de partida `bcb2da1`. Astro, datos, rutas y arte se conservan.
-- Revisados `DECISIONS.md`, `DESIGN-DIRECTION.md` y el estado de la rama.
-  La entrega anterior aún carecía de un informe de QA registrado.
+  Punto de partida de esta revisión `bcb2da1`.
+- Capturas de la versión de partida en `qa/antes/`. Referencias y mapa
+  guardados en [inspiration/](inspiration/NOTES.md) y
+  [INSPIRATION-MAP.md](INSPIRATION-MAP.md).
+- Portada y cabecera, elección familiar, archivo navegable, proceso,
+  equipo y mapa bajo demanda, investigaciones, ética, preguntas y cierre
+  con consulta en tres pasos. Cada sección quedó en un commit.
+- El globo principal y el SVG y contenido de ética se conservan.
 
 ## En curso
 
-- Capturar referencias y la versión de partida para comparar cada sección.
-- Revisar el atlas según el brief del dueño, con la portada y la ilustración
-  ética como puntos de continuidad.
+- QA independiente, reflujo, teclado y consentimiento. Capturas del
+  resultado y ajustes tras las críticas de cada ciclo.
 
 ## A continuación
 
-- Implementar los cambios por sección, guardar cada avance y correr QA
-  independiente, Lighthouse móvil y Playwright.
+- Cerrar Lighthouse, contraste y matriz de dispositivos, registrar
+  resultados en `QA-REPORT.md` y actualizar el inventario de imágenes.

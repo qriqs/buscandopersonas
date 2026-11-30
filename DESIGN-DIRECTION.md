@@ -83,7 +83,8 @@ adaptaron al contenido de BuscandoPersonas.org.
 
 El atlas ahora se interpreta como una colección de recuerdos. Las dos
 bases de Oil UI son Sora, por la hoja clara sobre una escena a sangre,
-y Art Landing, por la escala y la profundidad de una sola pieza gráfica.
+y Astrom, por la escala del objeto grabado. Aperture complementa las
+láminas de archivo con su tratamiento de papel.
 [El mapa de inspiración](INSPIRATION-MAP.md) vincula cada sección a una
 decisión observada. [Las capturas](inspiration/NOTES.md) conservan la
 evidencia del recorrido visual.
