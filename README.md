@@ -1,38 +1,34 @@
-# BuscandoPersonas.org
+# BuscandoPersonas.org Sin Fronteras
 
-Spanish-language website for BuscandoPersonas.org Sin Fronteras, a Lima-based
-private investigation agency specializing in family searches. Astro generates
-the static pages and uses Vite to bundle styles and scripts.
+Sitio estático en español para iniciar una búsqueda familiar y consultar
+otros servicios de investigación privada. Incluye un aviso de privacidad,
+un aviso legal y una página de error.
 
-## Run locally
+## Ejecutar en local
 
-Use Node.js 24 LTS. From the repository root, install dependencies and start
-the development server.
+Use Node 22.23.4 en la rama 22, Node 24 o Node 26 en adelante.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Build and serve the production output locally to verify the compiled pages.
+Abra la dirección que indica Astro. Para revisar los archivos estáticos
+de producción, ejecute:
 
 ```sh
 npm run build
 npm run preview
 ```
 
-Firebase Hosting serves the build from `dist/`, which includes a custom
-`404.html`. The `context/` research files stay outside the published site.
+Astro escribe en `dist/`. Firebase Hosting ya apunta a ese directorio.
+El formulario prepara un borrador y permite revisarlo antes de abrir
+WhatsApp o correo. El envío se confirma dentro del canal elegido.
 
-## Update the site
+## Revisar el rediseño
 
-Update contact details, service descriptions and FAQ answers in
-`src/business.ts`. The homepage contact links open the existing Jotform,
-WhatsApp conversation, telephone dialer or email app.
-
-The original organization supplied the globe mark and the photo of the
-directors. The archive images are illustrative stock photography from Pexels.
-
-- Hero image by [Berna](https://www.pexels.com/photo/33305508/).
-- Process image by [1 fish socks](https://www.pexels.com/photo/34384404/).
-- [Pexels license](https://www.pexels.com/license/).
+- [Dirección de diseño](DESIGN-DIRECTION.md) recoge el concepto y las fuentes.
+- [Decisiones](DECISIONS.md) registra el alcance y las decisiones de entrega.
+- [Confirmaciones de contenido](CONTENT-TODO.md) reúne lo pendiente de verificar.
+- [Posiciones de imágenes](IMAGE-SLOTS.md) explica cómo sustituir los archivos.
+- [Verificación](QA-REPORT.md) contiene la matriz de pruebas y las capturas.
