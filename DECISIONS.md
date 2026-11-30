@@ -29,3 +29,26 @@
   de luz adaptado de *Flowing paths*. La verificación se apoya en
   `site-check` y Playwright.
 - Estado inicial: dirección registrada, implementación en curso.
+
+## Revisión del dueño
+
+- Continuamos desde `bcb2da1`. Conservamos los textos de servicio, los
+  relatos anonimizados, el globo original y el texto y SVG de ética.
+  Se tomaron referencias de composición de Oil UI, Taste y otros
+  catálogos. Se documentan en [INSPIRATION-MAP.md](INSPIRATION-MAP.md).
+- Las cifras grandes de las láminas presentan años de archivo y los
+  28 años que constan en la segunda historia. Se prescinde de calcular
+  una duración para las historias de 2012.
+- Las historias se fijan con espacio de desplazamiento nativo en
+  escritorio alto. En pantallas compactas o con movimiento reducido
+  mantienen desplazamiento horizontal y controles visibles. La rotación
+  del globo responde al desplazamiento para conservar un plano quieto.
+- El mapa se carga tras una acción y su enlace sigue disponible para
+  abrirlo directamente. El formulario usa datos locales y tres pasos.
+  Las comprobaciones de contacto y consentimiento se hacen antes de
+  preparar el borrador. El backend sigue en TODO-CONFIRM.
+- Se eligió un glifo monocromo de WhatsApp y dos superficies para la
+  misma acción primaria. El acceso flotante se retira de las secciones
+  con controles en el borde y durante la navegación con foco visible.
+- La revisión usa el aviso verdadero sobre el origen de los resúmenes.
+  La nota de autorización se incorporará cuando haya permisos registrados.

@@ -22,11 +22,12 @@ npm run preview
 ```
 
 Astro escribe en `dist/`. Firebase Hosting ya apunta a ese directorio.
-El formulario prepara un borrador y permite revisarlo antes de abrir
-WhatsApp o correo. El envío se confirma dentro del canal elegido.
+El formulario guía una consulta en tres pasos y prepara un borrador que
+puede revisar antes de abrir WhatsApp o correo. El envío se confirma dentro del canal elegido.
 
 ## Revisar el rediseño
 
+- [Mapa de inspiración](INSPIRATION-MAP.md) conecta cada sección con sus referencias visuales.
 - [Dirección de diseño](DESIGN-DIRECTION.md) recoge el concepto y las fuentes.
 - [Decisiones](DECISIONS.md) registra el alcance y las decisiones de entrega.
 - [Confirmaciones de contenido](CONTENT-TODO.md) reúne lo pendiente de verificar.
