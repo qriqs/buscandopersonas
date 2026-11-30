@@ -1,0 +1,66 @@
+{
+  "results": [
+    {
+      "viewport": "320×568",
+      "issues": []
+    },
+    {
+      "viewport": "360×640",
+      "issues": []
+    },
+    {
+      "viewport": "390×844",
+      "issues": []
+    },
+    {
+      "viewport": "430×932",
+      "issues": []
+    },
+    {
+      "viewport": "768×1024",
+      "issues": []
+    },
+    {
+      "viewport": "1024×768",
+      "issues": []
+    },
+    {
+      "viewport": "1280×800",
+      "issues": []
+    },
+    {
+      "viewport": "1440×900",
+      "issues": []
+    },
+    {
+      "viewport": "1920×1080",
+      "issues": []
+    },
+    {
+      "viewport": "2560×1440",
+      "issues": []
+    },
+    {
+      "viewport": "844×390",
+      "issues": []
+    }
+  ],
+  "interactions": [
+    {
+      "label": "teclado, vínculo y tres pasos con consentimiento",
+      "passed": true
+    },
+    {
+      "label": "historias fijas, avance, salida y movimiento reducido",
+      "passed": true
+    },
+    {
+      "label": "avance horizontal móvil y servicio discreto",
+      "passed": true
+    },
+    {
+      "label": "mapa voluntario, FAQ y foco en viewport bajo",
+      "passed": true
+    }
+  ]
+}

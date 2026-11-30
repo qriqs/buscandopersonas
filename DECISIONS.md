@@ -28,7 +28,6 @@
   revisión de contrastes, las capas de grabado procedural y un recorrido
   de luz adaptado de *Flowing paths*. La verificación se apoya en
   `site-check` y Playwright.
-- Estado inicial: dirección registrada, implementación en curso.
 
 ## Revisión del dueño
 
@@ -52,3 +51,7 @@
   con controles en el borde y durante la navegación con foco visible.
 - La revisión usa el aviso verdadero sobre el origen de los resúmenes.
   La nota de autorización se incorporará cuando haya permisos registrados.
+- El primer perfil 3G mostró un cambio de altura al llegar la fuente
+  de lectura. Se eligió `font-display: optional` para conservar la
+  composición visible en ese primer acceso. La medición se repitió
+  con CLS 0. Evidencias y límites en [QA-REPORT.md](QA-REPORT.md).
