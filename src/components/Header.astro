@@ -1,21 +1,20 @@
 ---
 import { Menu, X } from '@lucide/astro';
 import Brand from './Brand.astro';
+import WhatsAppIcon from './WhatsAppIcon.astro';
 import { navigation, whatsapp } from '../business';
 
 const isHome = Astro.url.pathname === '/';
 const links = navigation.map(({ href, label }) => ({ href: isHome ? href.slice(1) : href, label }));
 ---
 
-<header class="site-header dark">
+<header class:list={['site-header', 'dark', { 'header-home': isHome }]} data-header>
   <div class="wrap header-inner">
     <Brand />
     <nav class="desktop-nav" aria-label="Navegación principal">
       {links.map(({ href, label }) => <a href={href}>{label}</a>)}
     </nav>
-    <a class="button header-contact" href={whatsapp}>
-      <span class="wa-symbol" aria-hidden="true"></span> WhatsApp
-    </a>
+    <a class="text-link header-contact" href={whatsapp}><WhatsAppIcon size={17} /> WhatsApp</a>
     <details class="mobile-menu" data-menu>
       <summary aria-label="Menú">
         <Menu size={22} class="menu-icon" aria-hidden="true" />
@@ -28,6 +27,7 @@ const links = navigation.map(({ href, label }) => ({ href: isHome ? href.slice(1
     </details>
   </div>
 </header>
+{isHome && <a class="button button--gold floating-contact" href={whatsapp} aria-label="Escribir por WhatsApp" data-floating-contact hidden><WhatsAppIcon size={23} /></a>}
 
 <script>
   import '../scripts/menu';
