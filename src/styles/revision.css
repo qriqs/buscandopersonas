@@ -173,3 +173,29 @@ h1,h2,h3 { letter-spacing: -.037em; }
   .process-steps li::before, .process-steps li:last-child::before { top: 10px; left: -2.32rem; }
   .process-steps li:last-child { margin-top: 0; padding: 1rem; }
 }
+
+.team-revision { position: relative; background: linear-gradient(145deg, #103c2e 3%, var(--emerald-night) 80%); }
+.team-alias { position: absolute; top: 0; }
+.team-revision-layout { display: grid; grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr); gap: clamp(2.15rem, 7vw, 7rem); align-items: center; }
+.team-portrait { position: relative; width: 100%; max-width: 530px; padding: clamp(.55rem, 1.25vw, .9rem); border: 1px solid #ad8c4c; background: #173b2b; }
+.team-portrait .image-slot { isolation: isolate; background: #1d4a36; }
+.team-portrait .image-slot::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(136deg, #f6daa0 0%, #477158 64%, #0a3626 100%); mix-blend-mode: color; opacity: .59; }
+.team-portrait img { filter: saturate(.38) sepia(.16); }
+.team-portrait figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .45rem 1rem; padding: .65rem .35rem .18rem; }
+.team-portrait figcaption h3 { font-size: clamp(1.35rem, 2.1vw, 1.82rem); color: var(--gold); }
+.team-portrait figcaption p { font-size: 1rem; }
+.team-details h2 { font-size: clamp(2.35rem, 4.8vw, 4.8rem); max-width: 14ch; text-wrap: pretty; }
+.team-details > p { margin-top: .8rem; font-size: var(--t-lead); }
+.team-proof { display: grid; gap: .6rem; margin-top: 1.35rem; }
+.team-proof article { display: grid; grid-template-columns: 26px minmax(0, 1fr); align-items: start; gap: .8rem; padding: clamp(.75rem, 1.7vw, 1.2rem); border: 1px solid #c7b57950; background: #fbf7ec06; border-radius: 4px; }
+.team-proof article > svg { color: var(--gold); margin-top: .17rem; }
+.team-proof article h3 { font-size: 1.22rem; text-wrap: pretty; }
+.team-proof article p { margin-top: .4rem; }
+.team-proof article .text-link { margin-bottom: -.45rem; }
+.team-map { margin-top: .65rem; border: 1px solid #c7b57965; }
+.team-map iframe { width: 100%; min-height: 235px; display: block; border: 0; background: var(--emerald-night); }
+@media (max-width: 760px) {
+  .team-revision-layout { grid-template-columns: minmax(0, 1fr); }
+  .team-portrait { grid-row: 2; max-width: 450px; }
+  .team-portrait .image-slot { aspect-ratio: 1.02; }
+}

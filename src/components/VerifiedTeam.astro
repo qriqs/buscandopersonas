@@ -1,0 +1,72 @@
+---
+import { ArrowUpRight, MapPin, ShieldCheck, UsersRound } from '@lucide/astro';
+import type { ImageMetadata } from 'astro';
+import ImageSlot from './ImageSlot.astro';
+import { contact, maps } from '../business';
+const portraits = import.meta.glob<ImageMetadata>('/src/assets/slots/directores.jpg', { eager: true, import: 'default' });
+const embed = 'https://maps.google.com/maps?output=embed&q=' + encodeURIComponent(contact.address);
+---
+
+<span class="anchor-alias" id="about"></span>
+<span class="anchor-alias" id="team"></span>
+<section class="section team-revision dark" id="nosotros" aria-labelledby="directors-title">
+  <span class="anchor-alias team-alias" id="equipo"></span>
+  <div class="wrap team-revision-layout">
+    <figure class="team-portrait">
+      {/* TODO-CONFIRM: retrato vigente, nombres completos y credenciales. */}
+      <ImageSlot src={portraits['/src/assets/slots/directores.jpg']} name="directores.jpg" alt="Adolfo y Martín, directores de BuscandoPersonas.org, saludándose de mano" ratio="5 / 6" position="50% 6%" />
+      <figcaption>
+        <h3>Adolfo y Martín.</h3>
+        <p>Dirección de BuscandoPersonas.org</p>
+      </figcaption>
+    </figure>
+    <div class="team-details">
+      <h2 id="directors-title">Un equipo al que puede conocer.</h2>
+      <p>Unimos familias donde la adversidad impuso distancia.</p>
+      <div class="team-proof">
+        <article>
+          <ShieldCheck aria-hidden="true" size={23} />
+          <div>
+            <h3>Nuestra página oficial</h3>
+            <p>Facebook desde <time datetime="2014-02">febrero de 2014</time>.</p>
+            <a href={contact.facebook} class="text-link">Ver página y opiniones <ArrowUpRight size={16} aria-hidden="true" /></a>
+          </div>
+        </article>
+        <article>
+          <UsersRound aria-hidden="true" size={23} />
+          <div>
+            <h3>Experiencia del equipo</h3>
+            <p>Agencia de investigación privada con base en Lima. El equipo reúne a exintegrantes de la Policía de Investigaciones del Perú (PIP) y a profesionales del derecho, la docencia y el trabajo social.</p>
+          </div>
+        </article>
+        <article>
+          <MapPin aria-hidden="true" size={23} />
+          <div>
+            <h3>Dirección en Lima</h3>
+            <p>{contact.address}</p>
+            <a href={maps} class="text-link" data-map-open data-map-src={embed} aria-controls="mapa-equipo">Ver en el mapa <ArrowUpRight size={16} aria-hidden="true" /></a>
+            <div class="team-map" id="mapa-equipo" hidden></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const link = document.querySelector<HTMLAnchorElement>('[data-map-open]');
+  const target = document.querySelector<HTMLElement>('#mapa-equipo');
+  if (link && target) {
+    link.addEventListener('click', (event) => {
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || !target.hidden) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = 'Mapa de la dirección de BuscandoPersonas.org en Lima';
+      frame.src = link.dataset.mapSrc ?? '';
+      frame.referrerPolicy = 'no-referrer';
+      target.append(frame);
+      target.hidden = false;
+      link.innerText = 'Abrir en Google Maps';
+    });
+  }
+</script>
