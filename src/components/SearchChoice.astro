@@ -1,0 +1,47 @@
+---
+import { ArrowRight, ArrowUpRight, CircleHelp } from '@lucide/astro';
+import { contact, searches } from '../business';
+const phrases = ['mi madre o padre', 'mi hija o hijo', 'mi hermana o hermano', 'otro familiar', 'una persona desaparecida', 'una amistad'];
+---
+
+<span class="anchor-alias" id="services"></span>
+<section class="section search-section" id="servicios" aria-labelledby="search-title">
+  <div class="wrap search-page">
+    <h2 id="search-title">¿A quién busca?</h2>
+    <p>Un nombre, una fecha o un lugar que recuerda pueden ser el punto de partida. Elija el vínculo para iniciar su consulta.</p>
+    <div class="search-sheet" data-search-choice>
+      <p class="search-sentence">Busco a <span data-search-word aria-live="polite">…</span></p>
+      <fieldset class="search-options">
+        <legend class="visually-hidden">Elija a quién busca</legend>
+        {searches.map(({ title }, index) => (
+          <label class="choice-chip">
+            <input type="radio" name="vinculo" value={title} data-phrase={phrases[index]} />
+            <span>{title}</span>
+          </label>
+        ))}
+      </fieldset>
+      <a class="text-link" href="#consulta" data-intent="">Continuar <ArrowRight size={19} aria-hidden="true" /></a>
+    </div>
+    <aside class="urgent">
+      <CircleHelp size={22} aria-hidden="true" />
+      <div><strong>¿Una desaparición reciente?</strong> En el Perú, puede denunciarla de inmediato ante la Policía.</div>
+      <a class="text-link" href={contact.missingPersonReport}>Cómo denunciar <ArrowUpRight size={17} aria-hidden="true" /></a>
+    </aside>
+  </div>
+</section>
+
+<script>
+  const sheet = document.querySelector<HTMLElement>('[data-search-choice]');
+  const word = sheet?.querySelector<HTMLElement>('[data-search-word]');
+  const next = sheet?.querySelector<HTMLAnchorElement>('[data-intent]');
+  sheet?.addEventListener('change', (event) => {
+    const choice = event.target;
+    if (!(choice instanceof HTMLInputElement) || !word || !next) return;
+    word.textContent = choice.dataset.phrase ?? '';
+    next.dataset.intent = choice.value;
+    document.dispatchEvent(new CustomEvent('search-intent', { detail: choice.value }));
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      word.animate([{ opacity: .55, transform: 'translateY(.12em)' }, { opacity: 1, transform: 'translateY(0)' }], { duration: 250, easing: 'ease-out' });
+    }
+  });
+</script>
