@@ -102,3 +102,47 @@ h1,h2,h3 { letter-spacing: -.037em; }
   .search-options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .search-options .choice-chip span { height: 100%; padding-inline: .4rem; }
 }
+
+.stories { background: radial-gradient(ellipse at 84% 38%, #174936, var(--emerald-night) 78%); padding-block: clamp(3.5rem, 6vw, 6rem); }
+.stories[data-pinned="true"] { padding-bottom: var(--story-travel); }
+.stories[data-pinned="true"] .story-stage { position: sticky; top: calc(var(--header-height) + 8px); }
+.story-head { display: flex; align-items: end; justify-content: space-between; gap: .85rem 2rem; }
+.story-head h2 { font-size: clamp(2.15rem, 5.1vw, 5rem); color: var(--paper); text-wrap: pretty; }
+.story-head p { margin-top: .55rem; max-width: 56ch; }
+.story-controls { display: flex; align-items: center; gap: .55rem; flex: none; }
+.story-controls span { min-width: 3ch; text-align: center; font-variant-numeric: tabular-nums; color: var(--dark-text); white-space: nowrap; }
+.story-controls button { border: 1px solid #d8b15a85; border-radius: 50%; background: transparent; color: var(--gold); display: grid; place-items: center; padding: 0; width: 46px; height: 46px; }
+.story-controls button:hover { background: #f1dea222; }
+.story-controls button[aria-disabled="true"] { color: var(--dark-muted); opacity: .6; cursor: default; }
+.story-window { position: relative; width: min(calc(100% - 2 * var(--gutter)), 1344px); margin: clamp(1.4rem, 2.5vw, 2.25rem) auto 0; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #d8b15a92 var(--emerald-night); }
+.story-window:focus-visible { outline-offset: 3px; }
+.stories[data-pinned="true"] .story-window { overflow-x: hidden; scroll-snap-type: none; }
+.story-slides { display: grid; grid-auto-flow: column; grid-auto-columns: 100%; padding: 0; list-style: none; }
+.archive-folio { display: grid; grid-template-columns: 1fr .91fr; align-items: center; gap: clamp(1.5rem, 7vw, 8rem); min-width: 0; padding: clamp(1.2rem, 3.15vw, 2.85rem); background: linear-gradient(119deg, #16483580, #0c3125 64%); border: 1px solid var(--line-dark); scroll-snap-align: start; }
+.archive-copy { min-width: 0; }
+.archive-folio .archive-scale { display: flex; align-items: baseline; gap: .65rem; max-width: none; margin: 0 0 .65rem; color: var(--gold); }
+.archive-scale strong { font: 690 clamp(3.25rem, 8.1vw, 7.9rem)/.92 var(--display); letter-spacing: -.085em; font-variant-numeric: tabular-nums; }
+.archive-scale span { font: 590 clamp(1.06rem, 2vw, 1.8rem)/1.2 var(--display); }
+.archive-meta { display: flex; flex-wrap: wrap; gap: .35rem .6rem; color: var(--dark-muted); font-weight: 600; font-size: .94rem; }
+.archive-meta span::before { content: '·'; margin-right: .6rem; }
+.archive-copy h3 { margin-block: .6rem .65rem; text-wrap: pretty; font-size: clamp(1.55rem, 3vw, 2.65rem); }
+.archive-copy > p:not(.archive-scale) { max-width: 45ch; }
+.archive-outcome { display: inline-flex; margin-top: .85rem; border: 1px solid #d8b15a7c; color: var(--gold); padding: .19rem .65rem; border-radius: 3px; font-size: .93rem; font-weight: 650; }
+.archive-art { position: relative; justify-self: center; width: min(100%, 430px); padding: clamp(.55rem, 1.4vw, .95rem); background: #c2a76d; border: 1px solid #eed396; box-shadow: 0 12px 40px #041b14a3; rotate: -2.5deg; }
+.archive-folio:nth-child(2) .archive-art { rotate: 2.4deg; }
+.archive-folio:nth-child(3) .archive-art { rotate: -1deg; }
+.archive-art > .image-slot { background: #e0d1a2; }
+.archive-art .image-slot-empty { border: 0; background: url('/media/grano.png'), linear-gradient(135deg, #e8deb5, #b9b589 96%); }
+.archive-art .image-slot-empty svg { width: 90%; height: 85%; }
+.archive-art-caption { color: #153b2b; display: block; font-size: .94rem; font-weight: 650; text-align: center; margin: .38rem auto 0; }
+.stories .archive-source { margin-top: .85rem; max-width: 1344px; font-size: 1rem; }
+@media (max-width: 760px) {
+  .story-head { align-items: start; flex-direction: column; }
+  .story-head > div:first-child { width: 100%; }
+  .story-head h2 br { display: none; }
+  .story-controls { align-self: flex-end; }
+  .story-window { width: calc(100% - var(--gutter)); margin-left: var(--gutter); margin-right: 0; padding-right: var(--gutter); scroll-padding-right: var(--gutter); margin-top: .7rem; }
+  .story-slides { grid-auto-columns: 94%; gap: .7rem; }
+  .archive-folio { grid-template-columns: minmax(0, 1fr); align-content: start; gap: 1.15rem; padding: 1.05rem 1.05rem 1.3rem; }
+  .archive-art { width: min(78%, 290px); }
+}

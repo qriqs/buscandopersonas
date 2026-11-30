@@ -5,6 +5,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import AtlasGlobe from '../components/AtlasGlobe.astro';
 import WhatsAppIcon from '../components/WhatsAppIcon.astro';
 import SearchChoice from '../components/SearchChoice.astro';
+import StoryArchive from '../components/StoryArchive.astro';
 import ContactForm from '../components/ContactForm.astro';
 import ImageSlot from '../components/ImageSlot.astro';
 import { contact, maps, otherServices, questions, searches, steps, stories, whatsapp } from '../business';
@@ -12,7 +13,6 @@ import { contact, maps, otherServices, questions, searches, steps, stories, what
 const title = 'Búsqueda de personas en Perú y reencuentros familiares | BuscandoPersonas.org';
 const description = 'Agencia de investigación privada en Lima, Perú, especializada en buscar familiares y personas desaparecidas. Solicite una consulta inicial confidencial.';
 const slots = import.meta.glob<ImageMetadata>('/src/assets/slots/*.{jpg,webp}', { eager: true, import: 'default' });
-const storyPhoto = slots['/src/assets/slots/relatos.webp'];
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -56,39 +56,7 @@ const jsonLd = JSON.stringify({
 
     <SearchChoice />
 
-    <section class="section stories dark" id="historias" aria-labelledby="stories-title">
-      <div class="wrap story-layout">
-        <div class="story-intro">
-          <h2 id="stories-title">Historias<br /> de búsqueda.</h2>
-          <p>Una llamada, un primer contacto o una respuesta que la familia llevaba años esperando.</p>
-          {/* TODO-CONFIRM: publicar citas, fotos y el aviso de autorización tras verificar permisos. */}
-          <p class="source-note">Resúmenes anonimizados de nuestro archivo público. Se han omitido nombres y detalles personales.</p>
-          <div class="story-image">
-            <ImageSlot src={storyPhoto} name="relatos.webp" alt="Fotografía autorizada del archivo de reencuentros de BuscandoPersonas.org" ratio="2 / 1">
-              <svg viewBox="0 0 360 180" aria-hidden="true" focusable="false">
-                <defs><linearGradient id="story-metal"><stop stop-color="#8b643c"/><stop offset=".5" stop-color="#fbe3ad"/><stop offset="1" stop-color="#a87c45"/></linearGradient></defs>
-                <path d="M22 133C96 56 188 162 325 42M22 133C106 120 173 83 325 42M22 133C115 13 242 170 325 42" fill="none" stroke="url(#story-metal)" stroke-width="1.2"/>
-                <path d="M22 151h304m-304 0v-9m76 9v-5m76 5v-5m76 5v-5m76 5v-9" fill="none" stroke="#d2be86" stroke-opacity=".55"/>
-                <circle cx="22" cy="133" r="5" fill="#f5d89a"/><circle cx="325" cy="42" r="5" fill="#f5d89a"/>
-              </svg>
-            </ImageSlot>
-          </div>
-        </div>
-        <div class="story-timeline" data-story-timeline>
-          <span class="story-track" aria-hidden="true"><span data-story-thread></span></span>
-          <ol class="story-records">
-          {stories.map(({ date, place, bond, title, text, mark }) => (
-            <li class="story-record">
-              <div class="story-meta"><time datetime={date}>{date}</time><span>{place}</span><span>{bond}</span></div>
-              <h3>{title}</h3>
-              <p>{text}</p>
-              <span class="story-result">{mark}</span>
-            </li>
-          ))}
-          </ol>
-        </div>
-      </div>
-    </section>
+    <StoryArchive />
 
     <section class="section process" id="como-trabajamos" aria-labelledby="process-title">
       <div class="wrap">
