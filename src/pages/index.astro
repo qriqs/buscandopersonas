@@ -137,18 +137,23 @@ const jsonLd = JSON.stringify({
     </section>
 
     <span class="anchor-alias" id="contact"></span>
-    <section class="section contact-section" id="contacto" aria-labelledby="contact-title">
+    <section class="section contact-section dark" id="contacto" aria-labelledby="contact-title">
+      <img class="contact-globe" src="/media/globo-dorado.svg" width="480" height="480" alt="" loading="lazy" />
       <div class="wrap contact-layout">
         <div class="contact-info">
           <h2 id="contact-title">Hablemos de<br /> su búsqueda.</h2>
           <p>Cuéntenos lo que recuerda. En la consulta inicial podremos orientarle sobre el siguiente paso.</p>
-          <a class="button button--solid contact-whatsapp" href={whatsapp}><span class="wa-symbol" aria-hidden="true"></span> WhatsApp · {contact.mobile}</a>
+          <a class="button button--gold contact-whatsapp" href={whatsapp} data-primary-whatsapp><WhatsAppIcon /> WhatsApp · {contact.mobile}</a>
           <address>
             <a class="text-link" href={contact.phoneHref}>Teléfono fijo · {contact.phone}</a>
             <a class="text-link" href={'mailto:' + contact.email}>{contact.email}</a>
             <p>{contact.address}</p>
             <a class="text-link" href={maps}>Ver en el mapa <ArrowUpRight size={17} aria-hidden="true" /></a>
           </address>
+          <div class="contact-next">
+            <h3>Qué pasa después de enviar</h3>
+            <p>El equipo lee su mensaje.<br />Le responde por el medio que indicó.<br />Le orienta sobre los siguientes pasos.</p>
+          </div>
         </div>
         <ContactForm />
       </div>

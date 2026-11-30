@@ -1,49 +1,72 @@
 ---
+import { ArrowLeft, ArrowRight } from '@lucide/astro';
 import { searches, contact, whatsappBase } from '../business';
+import WhatsAppIcon from './WhatsAppIcon.astro';
+const choices = [...searches.map(({ title }) => title), 'Otra investigación'];
 ---
 
 <div class="contact-intake" id="consulta" tabindex="-1" data-intake data-whatsapp={whatsappBase} data-email={contact.email}>
-  <form data-form hidden>
-    <p class="form-guide">Todos los campos son obligatorios salvo los indicados como opcionales.</p>
-    <div class="form-fields">
-      <div class="field field-wide">
-        <label for="relacion">¿A quién busca?</label>
-        <select id="relacion" name="relacion" required>
-          <option value="">Elija una opción</option>
-          {searches.map(({ title }) => <option>{title}</option>)}
-          <option>Otra investigación</option>
-        </select>
+  <form data-form novalidate hidden>
+    <div class="intake-progress">
+      <span data-step-status>Motivo de la consulta</span>
+      <span data-step-count>Paso 1 de 3</span>
+      <progress max="3" value="1" aria-label="Progreso de la consulta"></progress>
+    </div>
+    <fieldset class="intake-step" data-step data-label="Motivo de la consulta">
+      <legend tabindex="-1">¿A quién busca?</legend>
+      <div class="intake-choices" aria-describedby="error-relacion">
+        {choices.map((choice) => (
+          <label class="choice-chip">
+            <input type="radio" name="relacion" value={choice} required aria-describedby="error-relacion" />
+            <span>{choice}</span>
+          </label>
+        ))}
       </div>
+      <p class="field-error" id="error-relacion" hidden>Elija un vínculo o «Otra investigación».</p>
+    </fieldset>
+    <fieldset class="intake-step" data-step data-label="Su historia" hidden>
+      <legend tabindex="-1">¿Qué recuerda?</legend>
       <div class="field">
-        <label for="nombre">Su nombre</label>
-        <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required />
-      </div>
-      <div class="field">
-        <label for="medio">Correo o teléfono</label>
-        <input id="medio" name="medio" type="text" inputmode="text" maxlength="100" aria-describedby="contact-hint" required />
-        <small id="contact-hint">Si usa teléfono, incluya el código de país.</small>
-      </div>
-      <div class="field field-wide">
         <label for="historia">Su historia <span>(opcional)</span></label>
-        <textarea id="historia" name="historia" rows="3" maxlength="600" aria-describedby="story-hint"></textarea>
+        <textarea id="historia" name="historia" rows="5" maxlength="600" aria-describedby="story-hint"></textarea>
         <small id="story-hint">Comparta solo lo esencial. Reserve documentos, direcciones y datos de menores.</small>
       </div>
+    </fieldset>
+    <fieldset class="intake-step" data-step data-label="Sus datos de contacto" hidden>
+      <legend tabindex="-1">¿Cómo podemos responderle?</legend>
+      <div class="form-fields">
+        <div class="field">
+          <label for="nombre">Su nombre</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" aria-describedby="error-nombre" required />
+          <p class="field-error" id="error-nombre" hidden>Escriba su nombre.</p>
+        </div>
+        <div class="field">
+          <label for="medio">Correo o teléfono</label>
+          <input id="medio" name="medio" type="text" maxlength="100" aria-describedby="contact-hint error-medio" required />
+          <small id="contact-hint">Si usa teléfono, incluya el código de país.</small>
+          <p class="field-error" id="error-medio" hidden>Escriba un correo válido o un teléfono con código de país.</p>
+        </div>
+      </div>
+      <p class="consent-info"><a href="/privacidad/">Lea el aviso de privacidad</a></p>
+      <label class="consent" for="consentimiento">
+        <input id="consentimiento" name="consentimiento" type="checkbox" aria-describedby="error-consentimiento" required />
+        <span>He leído el aviso de privacidad y autorizo el uso de estos datos para responder a mi consulta.</span>
+      </label>
+      <p class="field-error" id="error-consentimiento" hidden>Confirme que autoriza el uso de sus datos para esta consulta.</p>
+    </fieldset>
+    <div class="intake-actions">
+      <button type="button" class="text-link" data-back hidden><ArrowLeft size={18} aria-hidden="true" /> Atrás</button>
+      <button type="submit" class="button button--solid" data-next>Continuar <ArrowRight size={18} aria-hidden="true" /></button>
     </div>
-    <p class="consent-info"><a href="/privacidad/">Lea el aviso de privacidad</a></p>
-    <label class="consent" for="consentimiento">
-      <input id="consentimiento" name="consentimiento" type="checkbox" required />
-      <span>He leído el aviso de privacidad y autorizo el uso de estos datos para responder a mi consulta.</span>
-    </label>
-    <button type="submit" class="button button--solid">Revisar mi consulta</button>
   </form>
   <section class="form-review" data-review hidden aria-labelledby="review-title">
     <h3 id="review-title" tabindex="-1">Su borrador está listo.</h3>
     <p>Revise el texto y elija dónde abrirlo. Su consulta se envía cuando usted la confirme en el canal elegido. El equipo podrá responderle por el medio que indicó.</p>
-    <pre data-draft aria-label="Borrador de la consulta"></pre>
+    <pre data-draft></pre>
     <div class="review-actions">
-      <a class="button button--solid" data-send-whatsapp>Abrir en WhatsApp</a>
-      <a class="button button--outline" data-send-email>Abrir en correo</a>
-      <button type="button" class="text-link" data-edit>Editar consulta</button>
+      <a class="text-link" data-send-whatsapp><WhatsAppIcon /> Abrir en WhatsApp</a>
+      <a class="text-link" data-send-email>Abrir en correo <ArrowRight size={18} aria-hidden="true" /></a>
+      <button type="button" class="text-link" data-edit><ArrowLeft size={18} aria-hidden="true" /> Editar consulta</button>
     </div>
     <p class="form-guide handoff-note">Al abrir WhatsApp, el texto del borrador pasa a ese servicio.</p>
   </section>
