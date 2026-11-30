@@ -1,17 +1,30 @@
 # Diseño de BuscandoPersonas.org
 
 El sitio sigue la dirección [Atlas del reencuentro](DESIGN-DIRECTION.md).
-La portada a sangre muestra el globo dorado en relieve sobre esmeralda y
-sitúa Lima como punto de contacto. En pantallas estrechas, el titular y los
-canales de consulta aparecen antes de la lámina.
+El globo dorado presenta la portada a sangre y reaparece en el cierre.
+En móvil se sitúa por encima del texto y conserva su silueta completa.
 
-El diseño usa Bricolage Grotesque para titulares, Source Sans 3 para lectura
-e IBM Plex Mono para coordenadas y fechas. `src/styles/site.css` define los
-tokens de color, escala tipográfica, ritmo y movimiento. El fondo neutro
-es mineral y claro. El foil se presenta sobre esmeralda, con sólido de
-respaldo para colores forzados.
+## Tipo y color
 
-El índice de vínculos dirige al formulario. Los relatos y el proceso se
-leen en una sola dirección. La ruta de luz de la portada y el hilo que une
-los relatos son los movimientos principales. El sitio conserva las anclas
-y los gestos nativos, y respeta la preferencia de movimiento reducido.
+Bricolage Grotesque da voz a titulares, cifras y estaciones. Source Sans 3
+se usa en etiquetas y textos largos. El sistema reside en
+`src/styles/site.css`. Marfil y esmeralda son las superficies. El oro
+metálico señala el globo, las cifras de archivo y la acción principal
+sobre esmeralda. Las acciones sobre marfil usan esmeralda.
+
+## Composición
+
+La elección familiar completa una frase. Cada lámina de relatos relaciona
+texto, tiempo y un recuerdo en papel. Sigue un trayecto de cuatro pasos
+y un retrato editorial con información verificable. La consulta en tres
+pasos usa una hoja clara. La marca y los enlaces esenciales cierran la
+sección de contacto.
+
+## Movimiento
+
+Los arcos dorados hacen un recorrido breve. El globo gira lentamente con
+el desplazamiento. El archivo se lee horizontalmente con gesto táctil o
+controles, y se fija mientras avanza en escritorio con espacio suficiente.
+El proceso usa un hilo que crece en el sentido de la lectura. Al reducir
+movimiento quedan el globo, los arcos, el hilo completo y la navegación
+nativa del archivo.
